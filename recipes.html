@@ -29,22 +29,22 @@
     
 <div class="cuisine-card" onclick="openCuisine('Italian')">
     <h2>Italian</h2>
-    <img src="images/italian cuisine.jpeg" alt="Italian food">
+    <img src="italian cuisine.jpeg">
 </div>
 
 <div class="cuisine-card" onclick="openCuisine('Asian')">
     <h2>Asian</h2>
-    <img src="images/asian cuisine.jpeg" alt="Asian food">
+    <img src="asian cuisine.jpeg">
 </div>
 
 <div class="cuisine-card" onclick="openCuisine('Mexican')">
     <h2>Mexican</h2>
-    <img src="images/mexican cuisine.jpeg" alt="Mexican food">
+    <img src="mexican cuisine.jpeg">
 </div>
 
 <div class="cuisine-card" onclick="openCuisine('American')">
     <h2>American</h2>
-    <img src="images/american cuisine.jpeg" alt="American food">
+ <img src="american cuisine.jpeg">
 </div>
 
 
@@ -54,31 +54,8 @@
 function openCuisine(cuisine) {
     window.location.href = "cuisine.html?name=" + encodeURIComponent(cuisine);
 }
-
-function searchCuisine() {
-    const search = document.getElementById("cuisineSearch").value.trim();
-
-    const cuisines = ["Italian", "Asian", "Mexican", "American"];
-
-    const match = cuisines.find(
-        cuisine => cuisine.toLowerCase() === search.toLowerCase()
-    );
-
-    if (match) {
-        openCuisine(match);
-    } else {
-        alert("Please enter Italian, Asian, Mexican, or American.");
-    }
-}
-
-document.getElementById("cuisineSearch").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        searchCuisine();
-    }
-});
-</script>
+ </script>
 
 
 </body>
-
 </html>
