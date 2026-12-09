@@ -1,319 +1,480 @@
 
+// =====================================
+// 1. GET THE HTML ELEMENTS
+// =====================================
 
-let ingredients = JSON.parse(
-    localStorage.getItem("pickMyMealIngredients")
-) || ["Chicken", "Tomato", "Rice"];
+const mainScreen = document.getElementById("mainScreen");
+const resultScreen = document.getElementById("resultScreen");
 
-let removedIngredient = null;
-let removedIndex = null;
+const wheel = document.getElementById("wheel");
+const resultWheel = document.getElementById("resultWheel");
+
+const wheelLabels = document.getElementById("wheelLabels");
+const resultWheelLabels =
+    document.getElementById("resultWheelLabels");
+
+const spinButton = document.getElementById("spinButton");
+const spinAgainButton =
+    document.getElementById("spinAgainButton");
+
+const backButton = document.getElementById("backButton");
+
+const mealForm = document.getElementById("mealForm");
+const mealInput = document.getElementById("mealInput");
+const mealList = document.getElementById("mealList");
+const inputMessage = document.getElementById("inputMessage");
+
+const selectedMealElement =
+    document.getElementById("selectedMeal");
+
+const recipeCard = document.getElementById("recipeCard");
+const recipeContent = document.getElementById("recipeContent");
 
 
+// =====================================
+// 2. INITIAL MEAL OPTIONS
+// =====================================
 
-function saveIngredients() {
+let meals = ["Pizza", "Burger", "Pasta", "Salad"];
 
-    localStorage.setItem(
-        "pickMyMealIngredients",
-        JSON.stringify(ingredients)
-    );
+let currentRotation = 0;
+let isSpinning = false;
+let selectedMeal = "";
 
+
+// =====================================
+// 3. FOOD ICONS
+// =====================================
+
+function getMealIcon(meal) {
+
+    const name = meal.toLowerCase();
+
+    if (name.includes("pizza")) return "🍕";
+    if (name.includes("burger")) return "🍔";
+    if (name.includes("pasta")) return "🍝";
+    if (name.includes("salad")) return "🥗";
+    if (name.includes("chicken")) return "🍗";
+    if (name.includes("sushi")) return "🍣";
+    if (name.includes("rice")) return "🍚";
+    if (name.includes("sandwich")) return "🥪";
+    if (name.includes("soup")) return "🍲";
+
+    return "🍽️";
 }
 
 
+// =====================================
+// 4. DRAW THE WHEEL
+// =====================================
 
-function displayIngredients() {
+const wheelColors = [
+    "#AFC9AE",
+    "#AFC9AE",
+    "#AFC9AE",
+    "#AFC9AE",
+    "#AFC9AE",
+    "#AFC9AE"
+];
 
-    let list = document.getElementById("ingredientList");
+function drawWheel() {
 
-    list.innerHTML = "";
+    const wheels = [
+        { element: wheel, labels: wheelLabels },
+        { element: resultWheel, labels: resultWheelLabels }
+    ];
 
-    ingredients.forEach(function(ingredient, index) {
+    wheels.forEach(function (wheelItem) {
 
-        let row = document.createElement("div");
-        row.className = "ingredient-row";
+        wheelItem.labels.innerHTML = "";
 
-        let name = document.createElement("span");
-        name.textContent = ingredient;
+        if (meals.length === 0) {
+            wheelItem.element.style.background = "#AFC9AE";
+            return;
+        }
 
-        let button = document.createElement("button");
-        button.textContent = "Remove";
+        const sectionSize = 360 / meals.length;
 
-        button.onclick = function() {
-            removeIngredient(index);
-        };
+        const colorParts = meals.map(function (meal, index) {
 
-        row.appendChild(name);
-        row.appendChild(button);
+            const start = index * sectionSize;
+            const end = start + sectionSize;
 
-        list.appendChild(row);
+            const color = wheelColors[index % wheelColors.length];
 
-    });
+            return `${color} ${start}deg ${end - 1}deg,
+                    #24563D ${end - 1}deg ${end}deg`;
+        });
 
-}
+        wheelItem.element.style.background =
+            `conic-gradient(from 0deg, ${colorParts.join(", ")})`;
 
+        meals.forEach(function (meal, index) {
 
+            const angle = index * sectionSize + sectionSize / 2;
 
-function addIngredient() {
+            const label = document.createElement("div");
 
-    let input = document.getElementById("ingredientInput");
+            label.className = "wheel-label";
 
-    let ingredient = input.value.trim();
+            label.innerHTML = `
+                <span>${getMealIcon(meal)}</span>
+                <br>
+                <span>${meal}</span>
+            `;
 
-    if (ingredient === "") {
+            label.style.transform =
+                `translate(-50%, -50%)
+                 rotate(${angle}deg)
+                 translateY(-72px)
+                 rotate(${-angle}deg)`;
 
-        alert("Please enter an ingredient.");
-        return;
-
-    }
-
-    let exists = ingredients.some(function(item) {
-
-        return item.toLowerCase() === ingredient.toLowerCase();
-
-    });
-
-    if (exists) {
-
-        alert("This ingredient already exists.");
-        return;
-
-    }
-
-    ingredients.push(ingredient);
-
-    input.value = "";
-
-    saveIngredients();
-    displayIngredients();
-
-}
-
-
-
-function removeIngredient(index) {
-
-    removedIngredient = ingredients[index];
-    removedIndex = index;
-
-    ingredients.splice(index, 1);
-
-    document.getElementById("undoButton").hidden = false;
-
-    saveIngredients();
-    displayIngredients();
-
-}
-
-
-
-function undoRemove() {
-
-    if (removedIngredient !== null) {
-
-        let exists = ingredients.some(function(item) {
-
-            return item.toLowerCase() ===
-                   removedIngredient.toLowerCase();
+            wheelItem.labels.appendChild(label);
 
         });
 
-        if (!exists) {
+    });
 
-            ingredients.splice(
-                removedIndex, 0, removedIngredient
-            );
-
-        }
-
-        removedIngredient = null;
-
-        document.getElementById("undoButton").hidden = true;
-
-        saveIngredients();
-        displayIngredients();
-
-    }
-
+    wheel.style.transform = `rotate(${currentRotation}deg)`;
+    resultWheel.style.transform = `rotate(${currentRotation}deg)`;
 }
 
 
-
-const recipes = {
-
-    chicken: {
-
-        name: "Chicken Rice Bowl",
-
-        image: "chicken.jpg",
-
-        time: 25,
-
-        ingredients: ["Chicken", "Tomato", "Rice"],
-
-        required: ["chicken", "tomato", "rice"],
-
-        instructions: [
-            "Cook the rice",
-            "Cook the chicken thoroughly",
-            "Add chopped tomatoes",
-            "Mix everything and serve"
-        ]
-
-    },
-
-    tomato: {
-
-        name: "Tomato Rice",
-
-        image: "tomato.jpg",
-
-        time: 20,
-
-        ingredients: ["Salt (optional)", "Tomato", "Rice"],
-
-        required: ["tomato", "rice"],
-
-        instructions: [
-            "Wash the rice",
-            "Cook the rice",
-            "Add chopped tomatoes and salt if available",
-            "Mix everything and serve"
-        ]
-
-    }
-
-};
-
-
+// =====================================
+// 5. DISPLAY THE MEAL OPTIONS
+// =====================================
 
 function displayMeals() {
 
-    let mealList = document.getElementById("mealList");
+    mealList.innerHTML = "";
 
-    let available = ingredients.map(function(item) {
+    meals.forEach(function (meal, index) {
 
-        return item.toLowerCase();
+        const item = document.createElement("li");
+
+        const name = document.createElement("span");
+        name.textContent = meal;
+
+        const removeButton = document.createElement("button");
+
+        removeButton.textContent = "Remove";
+        removeButton.className = "remove-button";
+
+        removeButton.addEventListener("click", function () {
+            removeMeal(index);
+        });
+
+        item.appendChild(name);
+        item.appendChild(removeButton);
+
+        mealList.appendChild(item);
 
     });
 
-    mealList.innerHTML = "";
+    drawWheel();
+}
 
-    Object.keys(recipes).forEach(function(key) {
 
-        let recipe = recipes[key];
+// =====================================
+// 6. ADD A MEAL
+// =====================================
 
-        let matches = recipe.required.every(function(item) {
+mealForm.addEventListener("submit", function (event) {
 
-            return available.includes(item);
+    event.preventDefault();
 
-        });
+    if (isSpinning) return;
 
-        if (matches) {
+    const newMeal = mealInput.value.trim();
 
-            mealList.innerHTML += `
+    inputMessage.textContent = "";
 
-                <div class="meal-card">
+    if (newMeal === "") {
 
-                    <img src="${recipe.image}"
-                         alt="${recipe.name}">
+        inputMessage.textContent =
+            "Please enter a meal name.";
 
-                    <h3>${recipe.name}</h3>
+        return;
+    }
 
-                    <p>Cooking time: ${recipe.time} min</p>
+    const alreadyExists = meals.some(function (meal) {
 
-                    <button onclick="window.location.href='recipe.html?meal=${key}'">
-                        View Recipe
-                    </button>
+        return meal.toLowerCase() === newMeal.toLowerCase();
 
-                </div>
+    });
 
-            `;
+    if (alreadyExists) {
+
+        inputMessage.textContent =
+            "This meal has already been added.";
+
+        return;
+    }
+
+    meals.push(newMeal);
+
+    mealInput.value = "";
+
+    inputMessage.textContent = "";
+
+    displayMeals();
+
+});
+
+
+// =====================================
+// 7. REMOVE A MEAL
+// =====================================
+
+function removeMeal(index) {
+
+    if (isSpinning) return;
+
+    meals.splice(index, 1);
+
+    inputMessage.textContent = "";
+
+    displayMeals();
+
+    if (meals.length === 0) {
+
+        inputMessage.textContent =
+            "All meals have been removed. Add a meal to spin again.";
+
+    }
+
+}
+
+
+// =====================================
+// 8. SPIN THE WHEEL
+// =====================================
+
+function spinWheel(fromResultScreen) {
+
+    if (isSpinning) return;
+
+    if (meals.length === 0) {
+
+        if (!fromResultScreen) {
+
+            inputMessage.textContent =
+                "Please add meal options before spinning.";
 
         }
 
-    });
-
-    if (mealList.innerHTML === "") {
-
-        mealList.innerHTML = `
-            <p class="no-meals">
-                No matching meals found.
-                Try adding more ingredients!
-            </p>
-        `;
-
-    }
-
-}
-
-
-
-function displayRecipe() {
-
-    let params = new URLSearchParams(window.location.search);
-
-    let meal = params.get("meal");
-
-    if (meal !== "chicken" && meal !== "tomato") {
-
-        window.location.replace("meals.html");
         return;
+    }
+
+    isSpinning = true;
+
+    spinButton.disabled = true;
+    spinAgainButton.disabled = true;
+
+    selectedMeal =
+        meals[Math.floor(Math.random() * meals.length)];
+
+    const selectedIndex = meals.indexOf(selectedMeal);
+
+    const sectionSize = 360 / meals.length;
+
+    const selectedAngle =
+        selectedIndex * sectionSize + sectionSize / 2;
+
+    const targetAngle = 360 - selectedAngle;
+
+    const currentAngle =
+        ((currentRotation % 360) + 360) % 360;
+
+    const rotationNeeded =
+        (targetAngle - currentAngle + 360) % 360;
+
+    currentRotation += 360 * 5 + rotationNeeded;
+
+    wheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+    resultWheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+    if (!fromResultScreen) {
+
+        inputMessage.textContent = "";
 
     }
 
-    let recipe = recipes[meal];
+    setTimeout(function () {
 
-    document.getElementById("recipeTitle").textContent =
-        recipe.name;
+        isSpinning = false;
 
-    document.getElementById("recipeImage").src =
-        recipe.image;
+        spinButton.disabled = false;
+        spinAgainButton.disabled = false;
 
-    document.getElementById("recipeImage").alt =
-        recipe.name;
+        showResult();
 
-    document.getElementById("recipeInfo").textContent =
-        recipe.time + " minutes | 2 servings";
-
-    recipe.ingredients.forEach(function(item) {
-
-        let li = document.createElement("li");
-
-        li.textContent = item;
-
-        document.getElementById("recipeIngredients")
-                .appendChild(li);
-
-    });
-
-    recipe.instructions.forEach(function(step) {
-
-        let li = document.createElement("li");
-
-        li.textContent = step;
-
-        document.getElementById("recipeInstructions")
-                .appendChild(li);
-
-    });
+    }, 4300);
 
 }
 
 
+// =====================================
+// 9. SHOW THE RESULT SCREEN
+// =====================================
 
-if (document.getElementById("ingredientList")) {
+function showResult() {
 
-    displayIngredients();
+    mainScreen.hidden = true;
+    resultScreen.hidden = false;
+
+    selectedMealElement.textContent =
+        getMealIcon(selectedMeal) + " " +
+        selectedMeal.toUpperCase() + "!";
+
+    resultWheel.style.transform =
+        `rotate(${currentRotation}deg)`;
+
+    recipeCard.hidden = true;
+
+    loadRecipe(selectedMeal);
 
 }
 
-if (document.getElementById("mealList")) {
+
+// =====================================
+// 10. RETURN TO THE MAIN SCREEN
+// =====================================
+
+function showMainScreen() {
+
+    resultScreen.hidden = true;
+    mainScreen.hidden = false;
+
+    wheel.style.transform =
+        `rotate(${currentRotation}deg)`;
 
     displayMeals();
 
 }
 
-if (document.getElementById("recipeTitle")) {
 
-    displayRecipe();
+// =====================================
+// 11. BUTTON ACTIONS
+// =====================================
+
+spinButton.addEventListener("click", function () {
+
+    spinWheel(false);
+
+});
+
+spinAgainButton.addEventListener("click", function () {
+
+    spinWheel(true);
+
+});
+
+backButton.addEventListener("click", function () {
+
+    showMainScreen();
+
+});
+
+
+// =====================================
+// 12. LIVE RECIPE API
+// =====================================
+
+async function loadRecipe(mealName) {
+
+    recipeCard.hidden = false;
+
+    recipeContent.textContent =
+        "Loading recipe information...";
+
+    try {
+
+        const apiURL =
+            "https://www.themealdb.com/api/json/v1/1/search.php?s="
+            + encodeURIComponent(mealName);
+
+        const response = await fetch(apiURL);
+
+        if (!response.ok) {
+            throw new Error("API request failed");
+        }
+
+        const data = await response.json();
+
+        if (!data.meals || data.meals.length === 0) {
+
+            recipeContent.textContent =
+                "No recipe was found for " + mealName +
+                ". You can still enjoy your roulette result!";
+
+            return;
+        }
+
+        const recipe = data.meals[0];
+
+        recipeContent.innerHTML = "";
+
+        const content = document.createElement("div");
+        content.className = "recipe-content";
+
+        const image = document.createElement("img");
+        image.src = recipe.strMealThumb;
+        image.alt = recipe.strMeal;
+        image.className = "recipe-image";
+
+        const details = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = recipe.strMeal;
+
+        const category = document.createElement("p");
+        category.textContent =
+            "Category: " + (recipe.strCategory || "Not available");
+
+        const area = document.createElement("p");
+        area.textContent =
+            "Cuisine: " + (recipe.strArea || "Not available");
+
+        const link = document.createElement("a");
+
+        link.href =
+            recipe.strSource || recipe.strYoutube ||
+            "https://www.themealdb.com/";
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View Recipe";
+        link.className = "recipe-link";
+
+        details.appendChild(title);
+        details.appendChild(category);
+        details.appendChild(area);
+        details.appendChild(link);
+
+        content.appendChild(image);
+        content.appendChild(details);
+
+        recipeContent.appendChild(content);
+
+    } catch (error) {
+
+        recipeContent.textContent =
+            "Recipe information is currently unavailable. " +
+            "Please check your internet connection.";
+
+        console.error(error);
+
+    }
 
 }
+
+
+// =====================================
+// 13. INITIAL PAGE DISPLAY
+// =====================================
+
+displayMeals();

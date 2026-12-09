@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meal Roulette | PickMyMeal</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-bar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">♧</span>
+            PickMyMeal
+        </a>
+
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="features.html">Features</a>
+            <a href="meal-planner.html">Meal Planner</a>
+        </nav>
+
+        <div class="profile-icon">♙</div>
+
+    </header>
+
+
+    <!-- MAIN PAGE -->
+    <main class="page-container">
+
+        <!-- MAIN SCREEN -->
+        <section id="mainScreen">
+
+            <div class="page-heading">
+                <h1>Meal Roulette</h1>
+
+                <p>
+                    Can't decide what to eat?
+                    Let the wheel choose!
+                </p>
+            </div>
+
+
+            <!-- ROULETTE WHEEL -->
+            <section class="wheel-area">
+
+                <div class="pointer"></div>
+
+                <div class="wheel" id="wheel">
+
+                    <div class="wheel-labels" id="wheelLabels"></div>
+
+                    <div class="wheel-center"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SPIN BUTTON -->
+            <div class="spin-area">
+
+                <button id="spinButton" class="spin-button">
+                    <span class="spin-icon">⟳</span>
+                    SPIN THE WHEEL
+                </button>
+
+            </div>
+
+
+            <!-- MEAL OPTIONS -->
+            <section class="options-panel">
+
+                <h2 class="panel-title">Meal Options</h2>
+
+                <ul id="mealList" class="meal-list"></ul>
+
+                <form id="mealForm" class="add-meal-form">
+
+                    <input
+                        type="text"
+                        id="mealInput"
+                        placeholder="Add A Meal..."
+                        maxlength="40"
+                        aria-label="Enter a meal name"
+                    >
+
+                    <button type="submit" class="add-button">
+                        Add
+                    </button>
+
+                </form>
+
+                <p id="inputMessage" class="input-message"
+                   aria-live="polite"></p>
+
+            </section>
+
+        </section>
+
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" hidden>
+
+            <div class="page-heading result-heading">
+                <h1>YOUR MEAL IS...</h1>
+            </div>
+
+
+            <!-- THE SAME WHEEL -->
+            <section class="wheel-area">
+
+                <div class="pointer"></div>
+
+                <div class="wheel" id="resultWheel">
+
+                    <div class="wheel-labels"
+                         id="resultWheelLabels"></div>
+
+                    <div class="wheel-center"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SELECTED MEAL -->
+            <div class="selected-meal-area">
+
+                <div class="selected-meal" id="selectedMeal">
+                    🍕 PIZZA!
+                </div>
+
+            </div>
+
+
+            <!-- RESULT BUTTONS -->
+            <div class="result-buttons">
+
+                <button id="spinAgainButton" class="action-button">
+                    <span>⟳</span>
+                    Spin Again
+                </button>
+
+                <button id="backButton" class="action-button">
+                    <span>←</span>
+                    Back to options
+                </button>
+
+            </div>
+
+
+            <!-- LIVE API RECIPE -->
+            <section id="recipeCard" class="recipe-card" hidden>
+
+                <h2>Recipe Inspiration</h2>
+
+                <div id="recipeContent"></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+        PickMyMeal · Let the wheel choose!
+        <p>Recipe information powered by TheMealDB.</p>
+    </footer>
+
+</body>
+</html>
+
