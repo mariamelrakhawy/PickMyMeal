@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickMyMeal - Recipe</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">👨‍🍳 PickMyMeal</div>
+
+        <nav>
+            <a href="fridge.html">My Fridge</a>
+            <a href="meals.html">Meals</a>
+        </nav>
+    </header>
+
+    <section class="page">
+
+        <button class="back-button"
+                onclick="window.location.href='meals.html'">
+            ← Back to Meal Suggestions
+        </button>
+
+        <h1 id="recipeTitle"></h1>
+
+        <img id="recipeImage"
+             class="recipe-image"
+             alt="Meal photograph">
+
+        <p id="recipeInfo" class="meal-info"></p>
+
+        <div class="recipe-box">
+
+            <h2>Ingredients</h2>
+
+            <ul id="recipeIngredients" class="check-list">
+            </ul>
+
+        </div>
+
+        <div class="recipe-box">
+
+            <h2>Instructions</h2>
+
+            <ol id="recipeInstructions">
+            </ol>
+
+        </div>
+
+        <button class="main-button"
+                onclick="window.location.href='meals.html'">
+            Back To Meals
+        </button>
+
+    </section>
+
+</body>
+</html>

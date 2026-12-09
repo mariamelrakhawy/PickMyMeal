@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickMyMeal - My Fridge</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">👨‍🍳 PickMyMeal</div>
+
+        <nav>
+            <a href="fridge.html">My Fridge</a>
+            <a href="meals.html">Meals</a>
+        </nav>
+    </header>
+
+    <section class="page">
+
+        <h1>What's in my fridge?</h1>
+
+        <p class="subtitle">
+            Enter your ingredients and find a meal!
+        </p>
+
+        <div class="fridge">
+            <div class="top-door">
+                <div class="handle"></div>
+            </div>
+
+            <div class="bottom-door">
+                <div class="handle"></div>
+            </div>
+        </div>
+
+        <div class="ingredients-box">
+
+            <h2>My Ingredients</h2>
+
+            <div id="ingredientList"></div>
+
+            <button id="undoButton"
+                    class="undo"
+                    onclick="undoRemove()"
+                    hidden>
+                ← Undo
+            </button>
+
+            <div class="add-row">
+
+                <input type="text"
+                       id="ingredientInput"
+                       placeholder="Add an ingredient...">
+
+                <button onclick="addIngredient()">
+                    Add
+                </button>
+
+            </div>
+
+        </div>
+
+        <button class="find-button"
+                onclick="window.location.href='meals.html'">
+            Find Meals
+        </button>
+
+    </section>
+
+</body>
+</html>
