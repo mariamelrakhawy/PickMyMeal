@@ -1047,3 +1047,470 @@ body:has(#recipeList) h2 {
 #recipeList .recipe-card p {
   font-size: 22px;
 }
+
+* {
+    box-sizing: border-box;
+}
+
+body.grocery-feature {
+    margin: 0;
+    background-color: #f5f7f2;
+    color: #304d3b;
+    font-family: 'Poppins', sans-serif;
+}
+
+.grocery-feature [hidden] {
+    display: none !important;
+}
+
+
+/* Navigation bar */
+
+.grocery-feature .navbar {
+    width: 96%;
+    margin: auto;
+    min-height: 65px;
+    padding: 10px;
+    background-color: #dce6d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.grocery-feature .logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: #718471;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.grocery-feature .logo svg {
+    width: 35px;
+    height: 35px;
+}
+
+.grocery-feature nav {
+    display: flex;
+    gap: 15px;
+}
+
+.grocery-feature nav a {
+    text-decoration: none;
+    color: #304d3b;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.grocery-feature nav a:hover {
+    color: #82977a;
+}
+
+
+/* Profile */
+
+.grocery-feature .profile-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    color: #a5a5a5;
+}
+
+.grocery-feature .profile-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.grocery-feature .user-name {
+    text-align: right;
+    margin: 8px 20px;
+    color: black;
+    font-size: 14px;
+}
+
+
+/* Main page */
+
+.grocery-feature .grocery-page {
+    max-width: 500px;
+    margin: auto;
+    padding: 15px 18px 35px;
+}
+
+.grocery-feature h1 {
+    font-size: 28px;
+    font-weight: 500;
+    text-align: center;
+    margin: 10px 0 20px;
+}
+
+.grocery-feature .selected-meal {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+
+/* Grocery list box */
+
+.grocery-feature .grocery-box {
+    background-color: #adbea8;
+    margin: 0 7px;
+    padding: 55px 25px 45px;
+}
+
+.grocery-feature .grocery-box h2 {
+    font-size: 21px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.3;
+    margin: 0 0 45px;
+}
+
+
+/* Grocery items */
+
+.grocery-feature .grocery-items {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 60px;
+}
+
+.grocery-feature .grocery-items label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+
+/* Checkboxes */
+
+.grocery-feature input[type="checkbox"] {
+    appearance: none;
+    width: 23px;
+    height: 23px;
+    background-color: #c7dfb9;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.grocery-feature input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: black;
+    font-size: 29px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* Shopping buttons */
+
+.grocery-feature .grocery-actions {
+    display: flex;
+    gap: 12px;
+    background-color: #96ad91;
+    padding: 6px 10px;
+}
+
+.grocery-feature button {
+    font-family: inherit;
+    background-color: #b5cfa9;
+    color: #304d3b;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 5px;
+    font-size: 13px;
+    cursor: pointer;
+    flex: 1;
+}
+
+.grocery-feature button:hover {
+    background-color: #a0bc95;
+}
+
+
+/* Completed grocery list */
+
+.grocery-feature .complete-message {
+    background-color: #c7dfb9;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 16px;
+    padding: 30px 12px;
+    margin: 0 auto 20px;
+}
+
+.grocery-feature .completed-actions {
+    display: flex;
+    gap: 25px;
+}
+
+.grocery-feature .completed-actions button {
+    background-color: #c7dfb9;
+    font-size: 15px;
+    padding: 15px 5px;
+}
+
+.grocery-feature .completed-actions button:hover {
+    background-color: #b5cfa9;
+}
+
+
+/* Empty list message */
+
+.grocery-feature .empty-list {
+    margin-top: 35px;
+}
+
+.grocery-feature .empty-list h3 {
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.grocery-feature .empty-list p {
+    font-size: 16px;
+    margin-top: 0;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .grocery-feature .logo {
+        font-size: 13px;
+    }
+
+    .grocery-feature .logo svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .grocery-feature nav {
+        gap: 8px;
+    }
+
+    .grocery-feature nav a {
+        font-size: 11px;
+    }
+
+    .grocery-feature .profile-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .grocery-feature h1 {
+        font-size: 23px;
+    }
+
+    .grocery-feature .grocery-box {
+        padding: 50px 20px 40px;
+    }
+
+    .grocery-feature .grocery-items label {
+        font-size: 15px;
+    }
+
+    .grocery-feature .completed-actions {
+        gap: 10px;
+    }
+
+    .grocery-feature .completed-actions button {
+        font-size: 13px;
+    }
+}
+/* PEPPERONI PIZZA RECIPE PAGE */
+
+body.pizza-feature {
+    margin: 0;
+    background-color: #dce3d5;
+    color: black;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+.pizza-feature .pizza-page {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px 25px 80px;
+}
+
+
+/* Page header */
+
+.pizza-feature .pizza-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.pizza-feature .pizza-header h1 {
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.pizza-feature .pizza-back {
+    position: absolute;
+    left: 0;
+    top: -5px;
+    font-size: 30px;
+    text-decoration: none;
+    color: black;
+}
+
+.pizza-feature .pizza-back:hover {
+    color: #718471;
+}
+
+
+/* Pizza photograph */
+
+.pizza-feature .pizza-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.1;
+    object-fit: cover;
+}
+
+
+/* Cooking information */
+
+.pizza-feature .pizza-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.pizza-feature .pizza-details span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pizza-feature .pizza-details svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+
+/* Ingredients */
+
+.pizza-feature .pizza-ingredients {
+    margin-top: 45px;
+}
+
+.pizza-feature h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.pizza-feature .pizza-ingredient-box {
+    background-color: #aab59c;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.pizza-feature .pizza-ingredient-box label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+
+/* Checkboxes */
+
+.pizza-feature input[type="checkbox"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid black;
+    border-radius: 3px;
+    background-color: transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin: 0;
+    position: relative;
+}
+
+.pizza-feature input[type="checkbox"]:checked::after {
+    content: "✓";
+    font-size: 20px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* Recipe steps */
+
+.pizza-feature .pizza-steps {
+    margin-top: 50px;
+}
+
+.pizza-feature .pizza-steps ol {
+    padding-left: 30px;
+    margin-top: 20px;
+}
+
+.pizza-feature .pizza-steps li {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .pizza-feature .pizza-page {
+        padding: 25px 20px 60px;
+    }
+
+    .pizza-feature .pizza-details {
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .pizza-feature .pizza-details svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .pizza-feature .pizza-ingredient-box label {
+        font-size: 15px;
+    }
+
+    .pizza-feature .pizza-steps li {
+        font-size: 14px;
+    }
+}
