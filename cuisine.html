@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipes | PickMyMeal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <a href="recipes.html">← Back</a>
+
+    <h1>Recipes</h1>
+    <h2 id="cuisineTitle"></h2>
+
+    <div id="recipeList"></div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const cuisine = params.get("name");
+
+        const meals = {
+            Italian: [
+                ["Pepperoni Pizza", "30 min", "pepperoni pizza.jpeg"],
+                ["Creamy Mushroom Pasta", "45 min", "creamy mushroom pasta.jpeg"],
+                ["Chicken Parmesan", "25 min", "chicken parmesian.jpeg"]
+            ],
+            Asian: [
+                ["Chicken Teriyaki", "30 min", "chicken teriyaki.jpeg"],
+                ["Chicken Ramen", "45 min", "chicken ramen.jpeg"],
+                ["Vegetable Sushi", "25 min", "veg sushi.jpeg"]
+            ],
+            Mexican: [
+                ["Chicken Tacos", "25 min", "chick tacos.jpeg"],
+                ["Beef Burrito", "35 min", "beef burrito.jpeg"],
+                ["Loaded Nachos", "20 min", "loaded nachos.jpeg"]
+            ],
+            American: [
+                ["Classic Cheeseburger", "25 min", "classic cheese burg.jpeg"],
+                ["BBQ Chicken", "40 min", "bbq chick.jpeg"],
+                ["Mac and Cheese", "30 min", "mac and cheese.jpeg"]
+            ]
+        };
+
+        document.getElementById("cuisineTitle").textContent =
+            `Results for "${cuisine || ""}"`;
+
+        const selectedMeals = meals[cuisine] || [];
+
+        document.getElementById("recipeList").innerHTML =
+            selectedMeals.map(meal => `
+                <div class="recipe-card">
+                    <img src="images/${meal[2]}" alt="${meal[0]}">
+                    <div>
+                        <h3>${meal[0]}</h3>
+                        <p>◷ ${meal[1]}</p>
+                    </div>
+                    <button onclick="this.classList.toggle('liked')">♡</button>
+                </div>
+            `).join("");
+    </script>
+
+</body>
+</html>

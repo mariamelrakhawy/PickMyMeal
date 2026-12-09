@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Explorer | PickMyMeal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="logo">🍴 PickMyMeal</div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="meal-planner.html">Meal Planner</a>
+    </div>
+</nav>
+    
+<header class="recipe-header">
+    <h1>Recipe Explorer</h1>
+    <p>Discover delicious meals from around the world.</p>
+</header>
+
+
+<h2 class="choose-heading">Choose a cuisine:</h2>
+<section class="cuisine-container">
+
+    
+<div class="cuisine-card" onclick="openCuisine('Italian')">
+    <h2>Italian</h2>
+    <img src="images/italian cuisine.jpeg" alt="Italian food">
+</div>
+
+<div class="cuisine-card" onclick="openCuisine('Asian')">
+    <h2>Asian</h2>
+    <img src="images/asian cuisine.jpeg" alt="Asian food">
+</div>
+
+<div class="cuisine-card" onclick="openCuisine('Mexican')">
+    <h2>Mexican</h2>
+    <img src="images/mexican cuisine.jpeg" alt="Mexican food">
+</div>
+
+<div class="cuisine-card" onclick="openCuisine('American')">
+    <h2>American</h2>
+    <img src="images/american cuisine.jpeg" alt="American food">
+</div>
+
+
+</section>
+
+<script>
+function openCuisine(cuisine) {
+    window.location.href = "cuisine.html?name=" + encodeURIComponent(cuisine);
+}
+
+function searchCuisine() {
+    const search = document.getElementById("cuisineSearch").value.trim();
+
+    const cuisines = ["Italian", "Asian", "Mexican", "American"];
+
+    const match = cuisines.find(
+        cuisine => cuisine.toLowerCase() === search.toLowerCase()
+    );
+
+    if (match) {
+        openCuisine(match);
+    } else {
+        alert("Please enter Italian, Asian, Mexican, or American.");
+    }
+}
+
+document.getElementById("cuisineSearch").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchCuisine();
+    }
+});
+</script>
+
+
+</body>
+
+</html>
