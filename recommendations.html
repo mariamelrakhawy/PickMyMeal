@@ -1,0 +1,83 @@
+<!-- RECOMMENDATIONS PAGE: Displays meals based on the selected mood -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommended Meals - PickMyMeal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">♧ PickMyMeal</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#planner">Meal Planner</a>
+    </nav>
+</header>
+
+<main class="recommendations-page">
+    <h1>Your Recommended Meals</h1>
+
+<a class="back-link" href="mood.html">←</a>
+
+<h2 id="mood-title">Based on your mood</h2>
+
+    <div id="meal-list" class="meal-list"></div>
+</main>
+
+<script>
+const meals = {
+    Happy: [
+        ["Berry Pancakes", "A sweet and energizing breakfast.", "20 mins", "berry pancakes.jpeg"],
+        ["Mango Smoothie", "A refreshing and vitamin-rich drink.", "5 mins", "mango smoothiejpeg.jpeg"],
+        ["Avocado Toast", "A quick and nutritious meal.", "10 mins", "avacado toast.jpeg"]
+    ],
+    Sad: [
+        ["Chocolate Lava Cake", "A warm, rich dessert to brighten your day.", "20 mins", "choco lava cake.jpeg"],
+        ["Strawberry Cheesecake", "A creamy and sweet treat for a little comfort.", "45 mins", "strawberry cheesecake.jpeg"],
+        ["Chocolate Brownies", "A soft dessert to lift your mood.", "30 mins", "choco brownies.jpeg"]
+    ],
+    Stressed: [
+        ["Chicken and Avocado Bowl", "A healthy and satisfying meal.", "20 mins", "large_chicken-avocado-power-bowl.jpeg"],
+        ["Grilled Salmon Bowl", "Rich in protein and healthy fats.", "25 mins", "Grilled-Salmon-Bowl.jpeg"],
+        ["Creamy Mushroom Pasta", "A warm and comforting meal.", "30 mins", "creamy mushroom pasta.jpg"]
+    ],
+    Tired: [
+        ["Greek Yogurt Bowl", "Protein and carbohydrates, especially with fruit.", "5 mins", "greek yogurt bowl.jpeg"],
+        ["Banana Smoothie", "Carbohydrates from banana and energy from the fruit.", "5 mins", "banana smoothie.jpeg"],
+        ["Chocolate Overnight Oats", "A sweet and satisfying snack for a quick energy boost.", "5 mins", "banana oats.jpeg"]
+    ]
+};
+
+const params = new URLSearchParams(window.location.search);
+const mood = params.get("mood") || "Happy";
+
+document.getElementById("mood-title").textContent =
+    "Based on your mood: " + mood;
+
+const mealList = document.getElementById("meal-list");
+
+(meals[mood] || meals.Happy).forEach(meal => {
+    const card = document.createElement("div");
+    card.className = "meal-card";
+
+    card.innerHTML = `
+       <div class="meal-image">
+    <img src="images/${meal[3]}" alt="${meal[0]}">
+</div>
+        <div class="meal-info">
+            <h3>${meal[0]}</h3>
+            <p>${meal[1]}</p>
+            <strong>◷ ${meal[2]}</strong>
+        </div>
+    `;
+
+    mealList.appendChild(card);
+});
+</script>
+
+</body>
+</html>

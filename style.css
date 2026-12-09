@@ -1,0 +1,476 @@
+/* SHARED STYLESHEET: Controls the design and appearance of the website */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f7f2;
+    color: #263f31;
+}
+
+
+.navbar {
+    width: 96%;
+    margin: 0 auto;
+    margin-top: 0;
+    min-height: 85px;
+    padding: 12px 15px;
+    background: #dce6d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #49634d;
+    font-size: 23px;
+    font-weight: 500;
+}
+
+.logo svg {
+    width: 55px;
+    height: 55px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #263f31;
+    font-size: 20px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #82977a;
+}
+
+
+.welcome {
+    text-align: center;
+    padding: 65px 15px 55px;
+}
+
+.welcome h1 {
+    font-size: 48px;
+    font-weight: 600;
+    color: #263f31;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    font-size: 23px;
+    line-height: 1.8;
+    color: #506c54;
+}
+
+
+.features {
+    width: 92%;
+    max-width: 1100px;
+    margin: auto;
+    padding-bottom: 65px;
+}
+
+.features h2 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 27px;
+    color: #263f31;
+}
+
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 38px 30px;
+}
+
+
+.feature-card {
+    height: 352px;
+    background: #dce6d4;
+    border-radius: 30px;
+    padding: 30px 15px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    text-align: center;
+    text-decoration: none;
+    color: #263f31;
+
+    transition: 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    background: #d2dfc9;
+    box-shadow: 0 8px 20px rgba(38, 63, 49, 0.10);
+}
+
+
+.icon-box {
+    width: 110px;
+    height: 110px;
+    min-height: 110px;
+    background: #aabd9e;
+    border-radius: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 15px;
+}
+
+.icon-box svg {
+    width: 85px;
+    height: 85px;
+    color: #263f31;
+}
+
+/* TITLES */
+.feature-card h3 {
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 15px;
+    color: #263f31;
+}
+
+/* DESCRIPTIONS */
+.feature-card p {
+    font-size: 20px;
+    color: #506c54;
+    margin-top: auto;
+    margin-bottom: 8px;
+}
+
+/* EXPLORE */
+.explore {
+    font-size: 21px;
+    font-weight: 700;
+    color: #263f31;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 10px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 15px;
+    }
+
+    .welcome h1 {
+        font-size: 38px;
+    }
+
+    .features h2 {
+        font-size: 30px;
+    }
+
+    .feature-card {
+        height: 320px;
+    }
+
+    .feature-card h3 {
+        font-size: 23px;
+    }
+}
+
+/* PHONE */
+@media (max-width: 480px) {
+
+    .navbar {
+        width: 96%;
+        min-height: 65px;
+        padding: 8px;
+    }
+
+    .logo {
+        font-size: 14px;
+        gap: 4px;
+    }
+
+    .logo svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    .navbar nav {
+        gap: 8px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .welcome {
+        padding: 45px 10px;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .welcome p {
+        font-size: 16px;
+    }
+
+    .features {
+        width: 92%;
+    }
+
+    .features h2 {
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .feature-card {
+        height: 290px;
+        padding: 20px 7px;
+        border-radius: 25px;
+    }
+
+    .icon-box {
+        width: 85px;
+        height: 85px;
+        min-height: 85px;
+        border-radius: 22px;
+    }
+
+    .icon-box svg {
+        width: 68px;
+        height: 68px;
+    }
+
+    .feature-card h3 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    .feature-card p {
+        font-size: 14px;
+    }
+
+    .explore {
+        font-size: 17px;
+    }
+}
+
+
+/* FOODMOOD PAGE */
+
+.mood-page {
+    background: #f7f8f3;
+    min-height: 100vh;
+    padding: 90px 40px;
+    text-align: center;
+    color: #285943;
+}
+
+.mood-page h1 {
+    font-size: 54px;
+    margin-bottom: 65px;
+}
+
+.mood-page h2 {
+    font-size: 28px;
+    margin-bottom: 55px;
+}
+
+.mood-page p {
+    font-size: 25px;
+    margin-bottom: 55px;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 65px 50px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.mood-card {
+    min-height: 250px;
+    border-radius: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    color: #294637;
+    transition: transform 0.2s;
+}
+
+.mood-card span {
+    font-size: 65px;
+    margin-bottom: 20px;
+}
+
+.mood-card h3 {
+    font-size: 36px;
+    margin: 0;
+}
+
+.mood-card:hover {
+    transform: scale(1.04);
+}
+
+.happy { background: #dce8d6; }
+.sad { background: #cbd8c3; }
+.stressed { background: #a9b99d; }
+.tired { background: #e9e6da; }
+
+@media (max-width: 600px) {
+    .mood-page {
+        padding: 65px 20px;
+    }
+
+    .mood-grid {
+        gap: 30px 20px;
+    }
+
+    .mood-card {
+        min-height: 190px;
+        border-radius: 35px;
+    }
+
+    .mood-card h3 {
+        font-size: 23px;
+    }
+}
+
+
+
+/* RECOMMENDATION MEAL CARDS */
+
+.recommendations-page {
+    padding: 55px 8%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.recommendations-page h1 {
+    text-align: center;
+    color: #285b43;
+    font-size: 42px;
+    margin-bottom: 35px;
+}
+
+.recommendations-page h2 {
+    text-align: center;
+    color: #285b43;
+    font-size: 26px;
+    margin-bottom: 55px;
+}
+
+.meal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.meal-card {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    background: #dce8d6;
+    padding: 22px;
+    min-height: 210px;
+    border-radius: 0;
+}
+
+.meal-image {
+    width: 190px;
+    height: 180px;
+    flex-shrink: 0;
+}
+
+.meal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.meal-info {
+    flex: 1;
+}
+
+.meal-info h3 {
+    color: #285b43;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.meal-info p {
+    color: #60796a;
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+.meal-info strong {
+    font-size: 23px;
+    color: #111;
+}
+
+@media (max-width: 600px) {
+    .meal-card {
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .meal-image {
+        width: 125px;
+        height: 140px;
+    }
+
+    .meal-info h3 {
+        font-size: 18px;
+    }
+
+    .meal-info p {
+        font-size: 14px;
+    }
+}
+.back-link {
+    display: block;
+    text-decoration: none;
+    color: #173f32;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: left;
+}
