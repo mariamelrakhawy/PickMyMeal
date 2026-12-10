@@ -2027,3 +2027,437 @@ body {
         font-size: 12px;
     }
 }
+
+
+/* =========================================
+   FEATURE 5: WEEKLY MEAL PLANNER
+   Author: Noreen Omara
+   ========================================= */
+
+body.planner-feature {
+    background: #f5f7f2;
+    color: #304d3b;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+}
+
+.planner-feature [hidden] {
+    display: none !important;
+}
+
+/* Navigation bar */
+
+.planner-feature .navbar {
+    width: 96%;
+    margin: 0 auto;
+    min-height: 65px;
+    padding: 12px 15px;
+    background: #dce6d4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.planner-feature .logo {
+    font-size: 18px;
+    color: #49634d;
+    white-space: nowrap;
+}
+
+.planner-feature .logo svg {
+    width: 38px;
+    height: 38px;
+}
+
+.planner-feature .navbar nav {
+    display: flex;
+    gap: 15px;
+}
+
+.planner-feature .navbar nav a {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* Main page */
+
+.planner-feature .planner-page {
+    max-width: 650px;
+    margin: auto;
+    padding: 25px 20px 110px;
+}
+
+/* Page heading */
+
+.planner-feature .planner-heading {
+    text-align: center;
+    margin: 20px 0 30px;
+}
+
+.planner-feature .planner-calendar-icon {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 12px;
+    color: #49634d;
+}
+
+.planner-feature .planner-heading h1 {
+    font-size: 30px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.planner-feature .planner-heading p {
+    font-size: 15px;
+    color: #60796a;
+}
+
+/* Weekly plan */
+
+.planner-feature .planner-week h2 {
+    font-size: 21px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.planner-feature .planner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Individual day card */
+
+.planner-feature .planner-day-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #dce6d4;
+    border-radius: 14px;
+    padding: 12px;
+    min-height: 100px;
+}
+
+.planner-feature .planner-day-label {
+    background: #aabd9e;
+    border-radius: 10px;
+    width: 55px;
+    min-height: 70px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Meal name and image */
+
+.planner-feature .planner-meal-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.planner-feature .planner-meal-image {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.planner-feature .planner-empty-meal {
+    color: #647560;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* Edit and delete buttons */
+
+.planner-feature .planner-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.planner-feature .planner-actions button {
+    border: none;
+    border-radius: 7px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.planner-feature .planner-edit-button {
+    background: #aabd9e;
+    color: #304d3b;
+}
+
+.planner-feature .planner-delete-button {
+    background: #f0d9d5;
+    color: #934c43;
+}
+
+.planner-feature .planner-edit-button:hover {
+    background: #96ad91;
+}
+
+.planner-feature .planner-delete-button:hover {
+    background: #e5c5bf;
+}
+
+/* Add Meal and Save buttons */
+
+.planner-feature .planner-add-button,
+.planner-feature .planner-save-button {
+    display: block;
+    width: 100%;
+    background: #496b50;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+.planner-feature .planner-add-button:hover,
+.planner-feature .planner-save-button:hover {
+    background: #36573e;
+}
+
+/* Add / Edit Meal page */
+
+.planner-feature .planner-back {
+    display: inline-block;
+    text-decoration: none;
+    color: #304d3b;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.planner-feature .planner-form {
+    background: #dce6d4;
+    border-radius: 20px;
+    padding: 25px;
+}
+
+.planner-feature .planner-field {
+    margin-bottom: 24px;
+}
+
+.planner-feature .planner-field label {
+    display: block;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.planner-feature .planner-field select {
+    width: 100%;
+    padding: 14px 12px;
+    border: 1px solid #aabd9e;
+    border-radius: 10px;
+    background: #f5f7f2;
+    color: #304d3b;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.planner-feature .planner-field select:focus {
+    outline: 2px solid #718471;
+}
+
+/* Selected meal preview */
+
+.planner-feature .planner-preview {
+    background: #f5f7f2;
+    border-radius: 14px;
+    padding: 12px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.planner-feature .planner-preview img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.planner-feature .planner-preview h3 {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Validation messages */
+
+.planner-feature .planner-message {
+    background: #f0d9d5;
+    color: #934c43;
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 12px;
+    margin-bottom: 15px;
+}
+
+.planner-feature .planner-message:empty {
+    display: none;
+}
+
+/* Live API status */
+
+.planner-feature .planner-api-status {
+    font-size: 11px;
+    color: #60796a;
+    margin-top: 8px;
+}
+
+/* Cancel button */
+
+.planner-feature .planner-cancel-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #304d3b;
+    border: 2px solid #718471;
+    border-radius: 12px;
+    padding: 13px;
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.planner-feature .planner-cancel-button:hover {
+    background: #cbd8c3;
+}
+
+/* Bottom navigation */
+
+.planner-feature .planner-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #dce6d4;
+    border-top: 1px solid #aabd9e;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 5px;
+    z-index: 10;
+}
+
+.planner-feature .planner-bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #60796a;
+    font-size: 12px;
+    flex: 1;
+}
+
+.planner-feature .planner-bottom-nav span {
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.planner-feature .planner-bottom-nav .planner-active {
+    color: #263f31;
+    font-weight: 700;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 480px) {
+
+    .planner-feature .navbar {
+        padding: 8px;
+    }
+
+    .planner-feature .logo {
+        font-size: 13px;
+        gap: 4px;
+    }
+
+    .planner-feature .logo svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .planner-feature .navbar nav {
+        gap: 8px;
+    }
+
+    .planner-feature .navbar nav a {
+        font-size: 10px;
+    }
+
+    .planner-feature .planner-page {
+        padding: 20px 15px 100px;
+    }
+
+    .planner-feature .planner-heading h1 {
+        font-size: 25px;
+    }
+
+    .planner-feature .planner-heading p {
+        font-size: 13px;
+    }
+
+    .planner-feature .planner-day-card {
+        gap: 8px;
+        padding: 9px;
+    }
+
+    .planner-feature .planner-day-label {
+        width: 42px;
+        min-height: 60px;
+        font-size: 14px;
+    }
+
+    .planner-feature .planner-meal-image {
+        width: 55px;
+        height: 55px;
+    }
+
+    .planner-feature .planner-meal-info {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .planner-feature .planner-empty-meal {
+        font-size: 12px;
+    }
+
+    .planner-feature .planner-actions button {
+        font-size: 10px;
+        padding: 6px 8px;
+    }
+
+    .planner-feature .planner-form {
+        padding: 20px;
+    }
+
+    .planner-feature .planner-preview img {
+        height: 180px;
+    }
+}
