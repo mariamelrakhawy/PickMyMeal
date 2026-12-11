@@ -87,7 +87,5 @@ function viewRecipe() {
 // Spin again
 
 function spinAgain() {
-
-    window.location.href = "roulette.html";
-
+    window.location.href = "meal-roulette.html";
 }
